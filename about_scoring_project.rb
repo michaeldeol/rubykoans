@@ -31,6 +31,23 @@ require File.expand_path(File.dirname(__FILE__) + '/neo')
 
 def score(dice)
   # You need to write this method
+  # Initialize score
+  total_score = 0
+  # Count occurrences of each die face
+  counts = Hash.new(0)
+  dice.each { |die| counts[die] += 1 }
+  # Calculate score based on counts
+  counts.each do |num, count|
+    if num == 1
+      total_score += (count / 3) * 1000 + (count % 3) * 100
+    elsif num == 5
+      total_score += (count / 3) * 500 + (count % 3) * 50
+    else
+      total_score += (count / 3) * num * 100
+    end
+  end
+  # Return Score of dice roll
+  return total_score
 end
 
 class AboutScoringProject < Neo::Koan
